@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="ms">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusat Pembelajaran Bahasa</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      width: 100%;
+      height: 100%;
+    }
+    
+    html, body {
+      height: 100%;
+    }
+    
+    .app-wrapper {
+      width: 100%;
+      min-height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .main-container {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 1000px;
+      width: 100%;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .app-title {
+      font-size: 48px;
+      color: #667eea;
+      margin: 0 0 15px 0;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .welcome-text {
+      font-size: 20px;
+      color: #555;
+      margin: 0;
+    }
+    
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+    
+    .menu-button {
+      background: linear-gradient(145deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 40px 30px;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4),
+                  inset 0 -4px 8px rgba(0,0,0,0.2),
+                  inset 0 4px 8px rgba(255,255,255,0.3);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .menu-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6),
+                  inset 0 -4px 8px rgba(0,0,0,0.2),
+                  inset 0 4px 8px rgba(255,255,255,0.3);
+    }
+    
+    .menu-button:active {
+      transform: translateY(-2px);
+    }
+    
+    .menu-button .icon {
+      font-size: 50px;
+      display: block;
+      margin-bottom: 15px;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+    }
+    
+    .game-screen {
+      display: none;
+    }
+    
+    .game-screen.active {
+      display: block;
+    }
+    
+    .game-header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .game-title {
+      font-size: 32px;
+      margin: 0 0 10px 0;
+      text-align: center;
+    }
+    
+    .progress-bar {
+      background: rgba(255,255,255,0.3);
+      border-radius: 10px;
+      height: 25px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+    
+    .progress-fill {
+      background: #4caf50;
+      height: 100%;
+      transition: width 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    
+    .question-card {
+      background: #f8f9ff;
+      border-radius: 20px;
+      padding: 35px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1),
+                  inset 0 2px 5px rgba(255,255,255,0.8);
+    }
+    
+    .question-number {
+      font-size: 18px;
+      color: #667eea;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    
+    .emoji-display {
+      font-size: 120px;
+      text-align: center;
+      margin: 20px 0;
+      filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.3));
+      text-shadow: 3px 3px 0px rgba(255,255,255,0.5),
+                   -1px -1px 0px rgba(0,0,0,0.2);
+    }
+    
+    .matching-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 20px;
+    }
+    
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .match-item {
+      background: white;
+      border: 3px solid #e0e0e0;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1),
+                  inset 0 -3px 6px rgba(0,0,0,0.1),
+                  inset 0 3px 6px rgba(255,255,255,0.8);
+    }
+    
+    .match-item:hover {
+      border-color: #667eea;
+      transform: scale(1.05);
+    }
+    
+    .match-item.selected {
+      border-color: #667eea;
+      background: #e8eeff;
+      border-width: 4px;
+    }
+    
+    .match-item.matched {
+      border-color: #4caf50;
+      background: #e8f5e9;
+      opacity: 0.6;
+      cursor: default;
+    }
+    
+    .match-item.emoji {
+      font-size: 70px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.2));
+    }
+    
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+    
+    .option-button {
+      background: white;
+      border: 3px solid #e0e0e0;
+      border-radius: 15px;
+      padding: 25px 15px;
+      font-size: 26px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #333;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1),
+                  inset 0 -3px 6px rgba(0,0,0,0.1),
+                  inset 0 3px 6px rgba(255,255,255,0.8);
+    }
+    
+    .option-button:hover {
+      border-color: #667eea;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    
+    .option-button.correct {
+      border-color: #4caf50;
+      background: #e8f5e9;
+    }
+    
+    .option-button.wrong {
+      border-color: #f44336;
+      background: #ffebee;
+      animation: shake 0.5s;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    
+    .word-complete-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 30px 0;
+      font-size: 48px;
+      font-weight: bold;
+      flex-wrap: wrap;
+    }
+    
+    .letter-box {
+      background: white;
+      border: 3px solid #667eea;
+      border-radius: 12px;
+      width: 70px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15),
+                  inset 0 -3px 6px rgba(0,0,0,0.1),
+                  inset 0 3px 6px rgba(255,255,255,0.8);
+    }
+    
+    .letter-box.blank {
+      background: #fff9c4;
+      border-color: #fbc02d;
+      border-style: dashed;
+      min-width: 70px;
+    }
+    
+    .letter-box.filled {
+      background: #e8f5e9;
+      border-color: #4caf50;
+    }
+    
+    .draggable-letters {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    
+    .draggable-letter {
+      background: linear-gradient(145deg, #ffffff, #f0f0f0);
+      border: 3px solid #667eea;
+      border-radius: 12px;
+      width: 70px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: grab;
+      transition: all 0.3s ease;
+      color: #333;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2),
+                  inset 0 -3px 6px rgba(0,0,0,0.15),
+                  inset 0 3px 6px rgba(255,255,255,0.9);
+    }
+    
+    .draggable-letter:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    
+    .draggable-letter.dragging {
+      opacity: 0.5;
+      cursor: grabbing;
+    }
+    
+    .draggable-letter.used {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    
+    .check-button {
+      background: linear-gradient(145deg, #4caf50, #45a049);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      padding: 15px 50px;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      display: block;
+      margin: 25px auto;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4),
+                  inset 0 -3px 6px rgba(0,0,0,0.2),
+                  inset 0 3px 6px rgba(255,255,255,0.3);
+    }
+    
+    .check-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+    }
+    
+    .back-button {
+      background: linear-gradient(145deg, #9e9e9e, #757575);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2),
+                  inset 0 -3px 6px rgba(0,0,0,0.2),
+                  inset 0 3px 6px rgba(255,255,255,0.3);
+    }
+    
+    .back-button:hover {
+      background: linear-gradient(145deg, #757575, #616161);
+      transform: translateY(-2px);
+    }
+    
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    
+    .popup-overlay.show {
+      display: flex;
+    }
+    
+    .popup-content {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      text-align: center;
+      max-width: 450px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      animation: popIn 0.3s ease;
+      position: relative;
+      border: 5px solid #4caf50;
+    }
+    
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .popup-content .emoji {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: bounce 0.6s ease;
+      filter: drop-shadow(3px 3px 8px rgba(0,0,0,0.3));
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .popup-content h2 {
+      font-size: 36px;
+      color: #4caf50;
+      margin: 0 0 15px 0;
+    }
+    
+    .popup-content.complete {
+      border-color: #667eea;
+    }
+    
+    .popup-content.complete h2 {
+      color: #667eea;
+    }
+    
+    .popup-button {
+      background: linear-gradient(145deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 40px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .popup-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+    }
+    
+    @media (max-width: 768px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .matching-area {
+        grid-template-columns: 1fr;
+      }
+      
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .app-title {
+        font-size: 32px;
+      }
+      
+      .main-container {
+        padding: 25px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper">
+   <div class="main-container"><!-- Menu Utama -->
+    <div id="mainMenu">
+     <div class="header">
+      <h1 class="app-title" id="appTitle">PERMAINAN BAHASA MELAYU</h1>
+      <p class="welcome-text" id="welcomeMessage">Pilih aktiviti yang anda suka!</p>
+      <p class="copyright-text" style="font-size: 14px; color: #666; margin-top: 10px;">Hak Cipta: 2025@ZAMBRIE MOHAMMED<br>
+       SK BUKIT CERMIN</p>
+     </div>
+     <div class="menu-grid"><button class="menu-button" onclick="startGame(1)" id="menuBtn1"> <span class="icon">🔗</span> <span>Padankan Gambar &amp; Perkataan</span> </button> <button class="menu-button" onclick="startGame(2)" id="menuBtn2"> <span class="icon">✏️</span> <span>Lengkapkan Perkataan</span> </button> <button class="menu-button" onclick="startGame(3)" id="menuBtn3"> <span class="icon">🔤</span> <span>Huruf Besar &amp; Kecil</span> </button> <button class="menu-button" onclick="startGame(4)" id="menuBtn4"> <span class="icon">✓</span> <span>Kenal Pasti Perkataan</span> </button>
+     </div>
+    </div><!-- Game 1: Padankan Gambar & Perkataan -->
+    <div id="game1" class="game-screen">
+     <div class="game-header">
+      <h2 class="game-title">Padankan Gambar &amp; Perkataan</h2>
+      <div class="progress-bar">
+       <div class="progress-fill" id="progress1">
+        0 / 10
+       </div>
+      </div>
+     </div>
+     <div class="question-card" id="game1Content"></div><button class="back-button" onclick="backToMenu()">Kembali ke Menu</button>
+    </div><!-- Game 2: Lengkapkan Perkataan -->
+    <div id="game2" class="game-screen">
+     <div class="game-header">
+      <h2 class="game-title">Lengkapkan Perkataan</h2>
+      <div class="progress-bar">
+       <div class="progress-fill" id="progress2">
+        0 / 10
+       </div>
+      </div>
+     </div>
+     <div class="question-card" id="game2Content"></div><button class="back-button" onclick="backToMenu()">Kembali ke Menu</button>
+    </div><!-- Game 3: Huruf Besar & Kecil -->
+    <div id="game3" class="game-screen">
+     <div class="game-header">
+      <h2 class="game-title">Padankan Huruf Besar &amp; Kecil</h2>
+      <div class="progress-bar">
+       <div class="progress-fill" id="progress3">
+        0 / 10
+       </div>
+      </div>
+     </div>
+     <div class="question-card" id="game3Content"></div><button class="back-button" onclick="backToMenu()">Kembali ke Menu</button>
+    </div><!-- Game 4: Kenal Pasti Perkataan -->
+    <div id="game4" class="game-screen">
+     <div class="game-header">
+      <h2 class="game-title">Kenal Pasti Perkataan yang Betul</h2>
+      <div class="progress-bar">
+       <div class="progress-fill" id="progress4">
+        0 / 10
+       </div>
+      </div>
+     </div>
+     <div class="question-card" id="game4Content"></div><button class="back-button" onclick="backToMenu()">Kembali ke Menu</button>
+    </div>
+   </div>
+  </div><!-- Popup -->
+  <div class="popup-overlay" id="popupOverlay">
+   <div class="popup-content" id="popupContent">
+    <div class="emoji" id="popupEmoji">
+     🎉
+    </div>
+    <h2 id="popupTitle">Tahniah!</h2>
+    <p id="popupMessage" style="font-size: 20px; color: #555;"></p><button class="popup-button" onclick="closePopup()">Teruskan</button>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#667eea",
+      surface_color: "#ffffff",
+      text_color: "#333333",
+      primary_action_color: "#764ba2",
+      secondary_action_color: "#667eea",
+      font_family: "Comic Sans MS",
+      font_size: 16,
+      app_title: "PERMAINAN BAHASA MELAYU",
+      welcome_message: "Pilih aktiviti yang anda suka!",
+      button1_text: "Padankan Gambar & Perkataan",
+      button2_text: "Lengkapkan Perkataan",
+      button3_text: "Huruf Besar & Kecil",
+      button4_text: "Kenal Pasti Perkataan",
+      praise_message: "Hebat! Jawapan anda betul! 🌟",
+      wrong_message: "Cuba lagi ya! 💪",
+      complete_message: "Tahniah! Anda telah selesaikan semua soalan! 🎊"
+    };
+
+    // Data untuk setiap game
+    const game1Data = [
+      { emoji: "🦁", word: "SINGA", lowercase: "singa", id: 1 },
+      { emoji: "🐱", word: "KUCING", lowercase: "kucing", id: 2 },
+      { emoji: "🐘", word: "GAJAH", lowercase: "gajah", id: 3 },
+      { emoji: "🐸", word: "KATAK", lowercase: "katak", id: 4 },
+      { emoji: "🦋", word: "RAMA-RAMA", lowercase: "rama-rama", id: 5 },
+      { emoji: "🐟", word: "IKAN", lowercase: "ikan", id: 6 },
+      { emoji: "🐦", word: "BURUNG", lowercase: "burung", id: 7 },
+      { emoji: "🐢", word: "KURA-KURA", lowercase: "kura-kura", id: 8 },
+      { emoji: "🐝", word: "LEBAH", lowercase: "lebah", id: 9 },
+      { emoji: "🦀", word: "KETAM", lowercase: "ketam", id: 10 }
+    ];
+
+    const game2Data = [
+      { emoji: "🍎", word: "EPAL", blanks: [0], letters: ["E", "A", "I"], answer: "E" },
+      { emoji: "🍌", word: "PISANG", blanks: [0, 1], letters: ["P", "I", "M", "U"], answer: "PI" },
+      { emoji: "🌺", word: "BUNGA", blanks: [4], letters: ["A", "E", "I"], answer: "A" },
+      { emoji: "🏠", word: "RUMAH", blanks: [0], letters: ["R", "S", "T"], answer: "R" },
+      { emoji: "⭐", word: "BINTANG", blanks: [3, 4], letters: ["T", "A", "K", "E"], answer: "TA" },
+      { emoji: "🌙", word: "BULAN", blanks: [2], letters: ["L", "K", "N"], answer: "L" },
+      { emoji: "☀️", word: "MATAHARI", blanks: [0, 4], letters: ["M", "H", "K", "P"], answer: "MH" },
+      { emoji: "💧", word: "AIR", blanks: [1], letters: ["I", "E", "U"], answer: "I" },
+      { emoji: "🌈", word: "PELANGI", blanks: [0, 6], letters: ["P", "I", "K", "A"], answer: "PI" },
+      { emoji: "🔥", word: "API", blanks: [1], letters: ["P", "K", "T"], answer: "P" }
+    ];
+
+    const game3Data = [
+      { upper: "A", lower: "a" }, { upper: "B", lower: "b" },
+      { upper: "C", lower: "c" }, { upper: "D", lower: "d" },
+      { upper: "E", lower: "e" }, { upper: "F", lower: "f" },
+      { upper: "G", lower: "g" }, { upper: "H", lower: "h" },
+      { upper: "I", lower: "i" }, { upper: "J", lower: "j" }
+    ];
+
+    const game4Data = [
+      { emoji: "🐕", correct: "ANJING", wrong: ["UNJING", "ANGING"] },
+      { emoji: "🐄", correct: "LEMBU", wrong: ["LOMBU", "LEMDU"] },
+      { emoji: "🐎", correct: "KUDA", wrong: ["KADU", "KODA"] },
+      { emoji: "🐑", correct: "BIRI-BIRI", wrong: ["BERI-BIRI", "BIRI-BERI"] },
+      { emoji: "🐇", correct: "ARNAB", wrong: ["ARNEB", "ARNAD"] },
+      { emoji: "🐓", correct: "AYAM", wrong: ["AYEM", "AIAM"] },
+      { emoji: "🦆", correct: "ITIK", wrong: ["ITIS", "UTIK"] },
+      { emoji: "🐷", correct: "BABI", wrong: ["BEBY", "BABI"] },
+      { emoji: "🦊", correct: "MUSANG", wrong: ["MUSENG", "MOSANG"] },
+      { emoji: "🐼", correct: "PANDA", wrong: ["PENDA", "PANDE"] }
+    ];
+
+    let currentGame = 0;
+    let currentQuestion = 0;
+    let score = 0;
+    let game1Selected = null;
+    let game3Selected = null;
+    let draggedLetter = null;
+
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+
+    function startGame(gameNumber) {
+      currentGame = gameNumber;
+      currentQuestion = 0;
+      score = 0;
+      
+      document.getElementById('mainMenu').style.display = 'none';
+      document.getElementById(`game${gameNumber}`).classList.add('active');
+      
+      if (gameNumber === 1) loadGame1Question();
+      else if (gameNumber === 2) loadGame2Question();
+      else if (gameNumber === 3) loadGame3Question();
+      else if (gameNumber === 4) loadGame4Question();
+    }
+
+    function backToMenu() {
+      document.querySelectorAll('.game-screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      document.getElementById('mainMenu').style.display = 'block';
+    }
+
+    // Game 1: Padankan Gambar & Perkataan
+    function loadGame1Question() {
+      if (currentQuestion >= 10) {
+        showCompletePopup();
+        return;
+      }
+
+      const data = game1Data[currentQuestion];
+      const allWords = game1Data.map(d => ({ word: d.word, lowercase: d.lowercase, id: d.id }));
+      const shuffledWords = shuffleArray(allWords);
+      
+      const content = document.getElementById('game1Content');
+      content.innerHTML = `
+        <div class="question-number">Soalan ${currentQuestion + 1}/10</div>
+        <div class="matching-area">
+          <div class="match-column">
+            <div class="match-item emoji" data-id="${data.id}">
+              ${data.emoji}
+            </div>
+          </div>
+          <div class="match-column" id="wordsColumn1"></div>
+        </div>
+      `;
+      
+      const wordsColumn = document.getElementById('wordsColumn1');
+      shuffledWords.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-item';
+        div.dataset.id = item.id;
+        div.innerHTML = `${item.word}<br><small style="font-size: 18px;">(${item.lowercase})</small>`;
+        div.onclick = () => selectGame1Word(item.id);
+        wordsColumn.appendChild(div);
+      });
+      
+      updateProgress(1);
+    }
+
+    function selectGame1Word(id) {
+      const correctId = game1Data[currentQuestion].id;
+      
+      if (id === correctId) {
+        score++;
+        showPraisePopup();
+        setTimeout(() => {
+          currentQuestion++;
+          loadGame1Question();
+        }, 2000);
+      } else {
+        const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+        showWrongFeedback(config.wrong_message || defaultConfig.wrong_message);
+      }
+    }
+
+    // Game 2: Lengkapkan Perkataan
+    function loadGame2Question() {
+      if (currentQuestion >= 10) {
+        showCompletePopup();
+        return;
+      }
+
+      const data = game2Data[currentQuestion];
+      const wordArray = data.word.split('');
+      
+      const content = document.getElementById('game2Content');
+      content.innerHTML = `
+        <div class="question-number">Soalan ${currentQuestion + 1}/10</div>
+        <div class="emoji-display">${data.emoji}</div>
+        <div class="word-complete-area" id="wordArea2"></div>
+        <div class="draggable-letters" id="lettersArea2"></div>
+        <button class="check-button" onclick="checkGame2Answer()">Semak Jawapan</button>
+      `;
+      
+      const wordArea = document.getElementById('wordArea2');
+      wordArray.forEach((letter, index) => {
+        const box = document.createElement('div');
+        box.className = data.blanks.includes(index) ? 'letter-box blank' : 'letter-box';
+        box.dataset.index = index;
+        box.textContent = data.blanks.includes(index) ? '' : letter;
+        if (data.blanks.includes(index)) {
+          box.ondragover = (e) => e.preventDefault();
+          box.ondrop = (e) => dropLetter2(e, index);
+        }
+        wordArea.appendChild(box);
+      });
+      
+      const lettersArea = document.getElementById('lettersArea2');
+      shuffleArray(data.letters).forEach(letter => {
+        const letterDiv = document.createElement('div');
+        letterDiv.className = 'draggable-letter';
+        letterDiv.textContent = letter;
+        letterDiv.draggable = true;
+        letterDiv.ondragstart = (e) => dragStart2(e, letter);
+        letterDiv.ondragend = () => dragEnd2();
+        lettersArea.appendChild(letterDiv);
+      });
+      
+      updateProgress(2);
+    }
+
+    function dragStart2(e, letter) {
+      draggedLetter = letter;
+      e.target.classList.add('dragging');
+    }
+
+    function dragEnd2() {
+      document.querySelectorAll('.draggable-letter').forEach(el => {
+        el.classList.remove('dragging');
+      });
+    }
+
+    function dropLetter2(e, index) {
+      e.preventDefault();
+      const box = document.querySelector(`#wordArea2 .letter-box[data-index="${index}"]`);
+      if (box.classList.contains('blank') && draggedLetter) {
+        box.textContent = draggedLetter;
+        box.dataset.letter = draggedLetter;
+        box.classList.add('filled');
+        box.classList.remove('blank');
+        
+        const draggedEl = document.querySelector('.draggable-letter.dragging');
+        if (draggedEl) {
+          box.dataset.letterElement = draggedEl.textContent;
+          draggedEl.classList.add('used');
+          draggedEl.draggable = false;
+        }
+        
+        box.onclick = () => removeLetter2(index);
+        box.style.cursor = 'pointer';
+      }
+    }
+
+    function removeLetter2(index) {
+      const box = document.querySelector(`#wordArea2 .letter-box[data-index="${index}"]`);
+      if (box.classList.contains('filled')) {
+        const letterText = box.dataset.letter;
+        
+        const letters = document.querySelectorAll('.draggable-letter');
+        letters.forEach(letterEl => {
+          if (letterEl.textContent === letterText && letterEl.classList.contains('used')) {
+            letterEl.classList.remove('used');
+            letterEl.draggable = true;
+            return;
+          }
+        });
+        
+        box.textContent = '';
+        box.dataset.letter = '';
+        box.classList.remove('filled');
+        box.classList.add('blank');
+        box.style.cursor = 'default';
+        box.onclick = null;
+      }
+    }
+
+    function checkGame2Answer() {
+      const data = game2Data[currentQuestion];
+      const boxes = document.querySelectorAll('#wordArea2 .letter-box.filled');
+      let userAnswer = '';
+      
+      boxes.forEach(box => {
+        userAnswer += box.dataset.letter || '';
+      });
+      
+      if (userAnswer === data.answer) {
+        score++;
+        showPraisePopup();
+        setTimeout(() => {
+          currentQuestion++;
+          loadGame2Question();
+        }, 2000);
+      } else {
+        const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+        showWrongFeedback(config.wrong_message || defaultConfig.wrong_message);
+      }
+    }
+
+    // Game 3: Huruf Besar & Kecil
+    function loadGame3Question() {
+      if (currentQuestion >= 10) {
+        showCompletePopup();
+        return;
+      }
+
+      const upperLetters = game3Data.map((d, i) => ({ ...d, id: i }));
+      const lowerLetters = shuffleArray([...game3Data.map((d, i) => ({ ...d, id: i }))]);
+      
+      const content = document.getElementById('game3Content');
+      content.innerHTML = `
+        <div class="question-number">Soalan ${currentQuestion + 1}/10</div>
+        <div class="matching-area">
+          <div class="match-column" id="upperColumn3"></div>
+          <div class="match-column" id="lowerColumn3"></div>
+        </div>
+      `;
+      
+      const upperColumn = document.getElementById('upperColumn3');
+      const lowerColumn = document.getElementById('lowerColumn3');
+      
+      upperLetters.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-item';
+        div.dataset.id = item.id;
+        div.textContent = item.upper;
+        div.onclick = () => selectGame3Upper(item.id);
+        upperColumn.appendChild(div);
+      });
+      
+      lowerLetters.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-item';
+        div.dataset.id = item.id;
+        div.textContent = item.lower;
+        div.onclick = () => selectGame3Lower(item.id);
+        lowerColumn.appendChild(div);
+      });
+      
+      updateProgress(3);
+    }
+
+    function selectGame3Upper(id) {
+      document.querySelectorAll('#upperColumn3 .match-item').forEach(item => {
+        item.classList.remove('selected');
+      });
+      document.querySelector(`#upperColumn3 .match-item[data-id="${id}"]`).classList.add('selected');
+      game3Selected = id;
+    }
+
+    function selectGame3Lower(id) {
+      if (game3Selected === null) return;
+      
+      if (game3Selected === id) {
+        document.querySelector(`#upperColumn3 .match-item[data-id="${id}"]`).classList.add('matched');
+        document.querySelector(`#lowerColumn3 .match-item[data-id="${id}"]`).classList.add('matched');
+        
+        score++;
+        currentQuestion++;
+        game3Selected = null;
+        
+        showPraisePopup();
+        
+        setTimeout(() => {
+          loadGame3Question();
+        }, 2000);
+      } else {
+        const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+        showWrongFeedback(config.wrong_message || defaultConfig.wrong_message);
+        game3Selected = null;
+        document.querySelectorAll('#upperColumn3 .match-item').forEach(item => {
+          item.classList.remove('selected');
+        });
+      }
+    }
+
+    // Game 4: Kenal Pasti Perkataan
+    function loadGame4Question() {
+      if (currentQuestion >= 10) {
+        showCompletePopup();
+        return;
+      }
+
+      const data = game4Data[currentQuestion];
+      const allOptions = [data.correct, ...data.wrong];
+      const shuffledOptions = shuffleArray(allOptions);
+      
+      const content = document.getElementById('game4Content');
+      content.innerHTML = `
+        <div class="question-number">Soalan ${currentQuestion + 1}/10</div>
+        <div class="emoji-display">${data.emoji}</div>
+        <div class="options-grid" id="optionsGrid4"></div>
+      `;
+      
+      const optionsGrid = document.getElementById('optionsGrid4');
+      shuffledOptions.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'option-button';
+        btn.textContent = option;
+        btn.onclick = () => selectGame4Option(option, data.correct);
+        optionsGrid.appendChild(btn);
+      });
+      
+      updateProgress(4);
+    }
+
+    function selectGame4Option(selected, correct) {
+      if (selected === correct) {
+        score++;
+        showPraisePopup();
+        setTimeout(() => {
+          currentQuestion++;
+          loadGame4Question();
+        }, 2000);
+      } else {
+        const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+        showWrongFeedback(config.wrong_message || defaultConfig.wrong_message);
+      }
+    }
+
+    function updateProgress(gameNum) {
+      const progress = document.getElementById(`progress${gameNum}`);
+      const percent = (currentQuestion / 10) * 100;
+      progress.style.width = `${percent}%`;
+      progress.textContent = `${currentQuestion} / 10`;
+    }
+
+    function showPraisePopup() {
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      const overlay = document.getElementById('popupOverlay');
+      const content = document.getElementById('popupContent');
+      const emoji = document.getElementById('popupEmoji');
+      const title = document.getElementById('popupTitle');
+      const message = document.getElementById('popupMessage');
+      
+      content.classList.remove('complete');
+      emoji.textContent = '🎉';
+      title.textContent = 'Tahniah!';
+      message.textContent = config.praise_message || defaultConfig.praise_message;
+      
+      overlay.classList.add('show');
+    }
+
+    function showCompletePopup() {
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      const overlay = document.getElementById('popupOverlay');
+      const content = document.getElementById('popupContent');
+      const emoji = document.getElementById('popupEmoji');
+      const title = document.getElementById('popupTitle');
+      const message = document.getElementById('popupMessage');
+      
+      content.classList.add('complete');
+      emoji.textContent = '🌟';
+      title.textContent = 'Sempurna!';
+      message.textContent = config.complete_message || defaultConfig.complete_message;
+      message.innerHTML += `<br><br>Markah Anda: ${score}/10`;
+      
+      overlay.classList.add('show');
+    }
+
+    function showWrongFeedback(msg) {
+      const overlay = document.getElementById('popupOverlay');
+      const content = document.getElementById('popupContent');
+      const emoji = document.getElementById('popupEmoji');
+      const title = document.getElementById('popupTitle');
+      const message = document.getElementById('popupMessage');
+      
+      content.classList.remove('complete');
+      emoji.textContent = '💪';
+      title.textContent = 'Ooops!';
+      message.textContent = msg;
+      
+      overlay.classList.add('show');
+    }
+
+    function closePopup() {
+      const overlay = document.getElementById('popupOverlay');
+      overlay.classList.remove('show');
+      
+      if (currentQuestion >= 10) {
+        backToMenu();
+      }
+    }
+
+    async function onConfigChange(config) {
+      const wrapper = document.querySelector('.app-wrapper');
+      const container = document.querySelector('.main-container');
+      const appTitle = document.getElementById('appTitle');
+      const welcomeMessage = document.getElementById('welcomeMessage');
+      const menuButtons = document.querySelectorAll('.menu-button');
+      
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      
+      wrapper.style.background = `linear-gradient(135deg, ${secondaryColor} 0%, ${primaryColor} 100%)`;
+      container.style.background = surfaceColor;
+      appTitle.style.color = secondaryColor;
+      appTitle.textContent = config.app_title || defaultConfig.app_title;
+      welcomeMessage.style.color = textColor;
+      welcomeMessage.textContent = config.welcome_message || defaultConfig.welcome_message;
+      
+      menuButtons.forEach((btn, index) => {
+        btn.style.background = `linear-gradient(145deg, ${secondaryColor}, ${primaryColor})`;
+        const textSpan = btn.querySelector('span:last-child');
+        if (textSpan) {
+          const configKey = `button${index + 1}_text`;
+          textSpan.textContent = config[configKey] || defaultConfig[configKey];
+        }
+      });
+      
+      const baseFontStack = 'cursive, sans-serif';
+      appTitle.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      welcomeMessage.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      menuButtons.forEach(btn => {
+        btn.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      });
+      
+      appTitle.style.fontSize = `${fontSize * 3}px`;
+      welcomeMessage.style.fontSize = `${fontSize * 1.25}px`;
+      menuButtons.forEach(btn => {
+        btn.querySelector('span:last-child').style.fontSize = `${fontSize * 1.375}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["app_title", config.app_title || defaultConfig.app_title],
+          ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+          ["button1_text", config.button1_text || defaultConfig.button1_text],
+          ["button2_text", config.button2_text || defaultConfig.button2_text],
+          ["button3_text", config.button3_text || defaultConfig.button3_text],
+          ["button4_text", config.button4_text || defaultConfig.button4_text],
+          ["praise_message", config.praise_message || defaultConfig.praise_message],
+          ["wrong_message", config.wrong_message || defaultConfig.wrong_message],
+          ["complete_message", config.complete_message || defaultConfig.complete_message]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a7011c0f0449899',t:'MTc2NDU2NTczNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
